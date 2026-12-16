@@ -1772,6 +1772,7 @@ window.__DATA__ = {"omzetRaw": [{"date": "2026-01-01", "bruto": 153304616.0, "di
       <div>AR &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span id="shellInfoAr">-</span></div>
       <div>AP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span id="shellInfoAp">-</span></div>
       <div>Laba Rugi &nbsp;<span id="shellInfoPnl">-</span></div>
+      <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--shell-line);">Diperbarui <b id="shellInfoStamp" style="color:var(--shell-ink,#F0E6D8)">16 Des 2026, 20:52 WIB</b></div>
     </div>
     <div class="shell-foot">MRM<br>Financial Planning &amp; Analysis</div>
   </div>
@@ -11835,7 +11836,7 @@ renderMonthlyTableInsight();
 (function() {
 
 const TODAY_STR = new Date().toISOString().slice(0,10);
-document.getElementById('ovAsOfDate').textContent = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+document.getElementById('ovAsOfDate').textContent = (document.getElementById('shellInfoStamp')||{}).textContent || '';
 
 // --- Sidebar "Update Data" info (was hardcoded/stale; now computed from actual data) ---
 (function(){
